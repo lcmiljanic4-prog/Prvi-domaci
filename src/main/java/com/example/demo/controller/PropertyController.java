@@ -1,6 +1,9 @@
 package com.example.demo.controller;
 
+import com.example.demo.model.Amenity;
+import com.example.demo.model.Client;
 import com.example.demo.model.Property;
+import com.example.demo.model.Viewing;
 import com.example.demo.service.PropertyService;
 import org.springframework.web.bind.annotation.*;
 
@@ -16,13 +19,38 @@ public class PropertyController {
         this.propertyService = propertyService;
     }
 
-    @GetMapping
-    public List<Property> getAllProperties() {
-        return propertyService.getAll();
+    @PostMapping
+    public Property create(@RequestBody Property property) {
+        return propertyService.save(property);
     }
 
-    @PostMapping
-    public Property addProperty(@RequestBody Property property) {
-        return propertyService.save(property);
+    @GetMapping
+    public List<Property> getAll() {
+        return propertyService.findAll();
+    }
+
+    @GetMapping("/title/{title}")
+    public List<Property> findByTitle(@PathVariable String title) {
+        return propertyService.findByTitle(title);
+    }
+
+    @GetMapping("/search")
+    public List<Property> findByLocation(@RequestParam String location) {
+        return propertyService.findByLocation(location);
+    }
+
+    @GetMapping("/{id}/viewings")
+    public List<Viewing> getViewings(@PathVariable Long id) {
+        return propertyService.findById(id).getViewings();
+    }
+
+    @GetMapping("/{id}/amenities")
+    public List<Amenity> getAmenities(@PathVariable Long id) {
+        return propertyService.findById(id).getAmenities();
+    }
+
+    @GetMapping("/{id}/clients")
+    public List<Client> getClients(@PathVariable Long id) {
+        return propertyService.findById(id).getClients();
     }
 }
