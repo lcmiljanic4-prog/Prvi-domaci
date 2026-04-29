@@ -3,6 +3,7 @@ package com.example.demo.controller;
 import com.example.demo.model.Amenity;
 import com.example.demo.model.Client;
 import com.example.demo.model.Property;
+import com.example.demo.model.TimeZoneInfo;
 import com.example.demo.model.Viewing;
 import com.example.demo.service.PropertyService;
 import org.springframework.web.bind.annotation.*;
@@ -53,4 +54,12 @@ public class PropertyController {
     public List<Client> getClients(@PathVariable Long id) {
         return propertyService.findById(id).getClients();
     }
+
+    @GetMapping("/timezone")
+    public TimeZoneInfo getTimezoneByIP(@RequestParam Long userId) {
+        return propertyService.getTimezoneByIP(userId);
+    }
 }
+
+
+

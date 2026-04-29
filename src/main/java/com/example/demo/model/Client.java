@@ -15,11 +15,38 @@ public class Client {
     @ManyToMany
     private List<Property> properties;
 
-    public Long getId() { return id; }
-    public String getName() { return name; }
-    public List<Property> getProperties() { return properties; }
+    @OneToMany(mappedBy = "client", cascade = CascadeType.ALL)
+    private List<TimeZoneInfo> timeZones;
 
-    public void setId(Long id) { this.id = id; }
-    public void setName(String name) { this.name = name; }
-    public void setProperties(List<Property> properties) { this.properties = properties; }
+    public Long getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public List<Property> getProperties() {
+        return properties;
+    }
+
+    public List<TimeZoneInfo> getTimeZones() {
+        return timeZones;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setProperties(List<Property> properties) {
+        this.properties = properties;
+    }
+
+    public void setTimeZones(List<TimeZoneInfo> timeZones) {
+        this.timeZones = timeZones;
+    }
 }
